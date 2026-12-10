@@ -17,6 +17,11 @@ unsigned long Zoom::CameraAPI_tryGetFOV(void* t) {
     if(!Conf::animated) {
         return zoomKeyDown ? zoomLevel : lastClientZoom;
     }
+    // While zooming out, follow the game's live FOV (e.g. sprinting) so the
+    // animation doesn't ease to a stale value and then jump.
+    if(!zoomKeyDown && transition.inProgress() && lastClientZoom != 0) {
+        transition.setEnd(lastClientZoom);
+    }
     if(transition.inProgress() || zoomKeyDown) {
         transition.tick(getMonotonicTimeMs());
         unsigned long current = transition.getCurrent();
