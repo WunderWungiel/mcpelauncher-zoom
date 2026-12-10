@@ -8,24 +8,6 @@ int64_t getEpochTime() {
     return tp.tv_sec * 1000 + tp.tv_usec / 1000;
 }
 
-unsigned long unsignedDiff(unsigned long a, unsigned long b) {
-    if(a > b) {
-        return a - b;
-    } else {
-        return b - a;
-    }
-}
-
-int clamp(int min, int v, int max) {
-    if(v < min) {
-        return min;
-    }
-    if(v > max) {
-        return max;
-    }
-    return v;
-}
-
 std::string keyToString(int key) {
     KeyCode keyCode = (KeyCode)key;
     if((keyCode >= KeyCode::NUM_0 && keyCode <= KeyCode::NUM_9) || (keyCode >= KeyCode::A && keyCode <= KeyCode::Z)) {
