@@ -18,7 +18,7 @@ unsigned long Zoom::CameraAPI_tryGetFOV(void* t) {
         return zoomKeyDown ? zoomLevel : lastClientZoom;
     }
     if(transition.inProgress() || zoomKeyDown) {
-        transition.tick(getEpochTime());
+        transition.tick(getMonotonicTimeMs());
         unsigned long current = transition.getCurrent();
         if(current == 0) {
             return lastClientZoom;
@@ -33,13 +33,13 @@ bool Zoom::onMouseScroll(double dy) {
         if(dy > 0) {
             if(zoomLevel > 5310000000) {
                 if(Conf::animated) {
-                    transition.startTransition(zoomLevel, zoomLevel - 1000000, scrollInDurationMs, getEpochTime());
+                    transition.startTransition(zoomLevel, zoomLevel - 1000000, scrollInDurationMs, getMonotonicTimeMs());
                 }
                 zoomLevel -= 1000000;
             }
         } else if(zoomLevel < 5360000000) {
             if(Conf::animated) {
-                transition.startTransition(zoomLevel, zoomLevel + 1000000, scrollOutDurationMs, getEpochTime());
+                transition.startTransition(zoomLevel, zoomLevel + 1000000, scrollOutDurationMs, getMonotonicTimeMs());
             }
             zoomLevel += 1000000;
         }
@@ -54,7 +54,7 @@ void Zoom::onKeyboard(int keyCode, int action) {
             if(game_window_is_mouse_locked(game_window_get_primary_window()) && !zoomKeyDown) {
                 zoomKeyDown = true;
                 if(Conf::animated) {
-                    transition.startTransition(lastClientZoom, zoomLevel, zoomInDurationMs, getEpochTime());
+                    transition.startTransition(lastClientZoom, zoomLevel, zoomInDurationMs, getMonotonicTimeMs());
                 }
             }
             break;
@@ -62,7 +62,7 @@ void Zoom::onKeyboard(int keyCode, int action) {
             if(zoomKeyDown) {
                 zoomKeyDown = false;
                 if(Conf::animated) {
-                    transition.startTransition(zoomLevel, lastClientZoom, zoomOutDurationMs, getEpochTime());
+                    transition.startTransition(zoomLevel, lastClientZoom, zoomOutDurationMs, getMonotonicTimeMs());
                 }
             }
         default:

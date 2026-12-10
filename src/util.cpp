@@ -1,11 +1,12 @@
-#include <sys/time.h>
+#include <time.h>
 #include "util.h"
 #include "key_mapping.h"
 
-int64_t getEpochTime() {
-    struct timeval tp;
-    gettimeofday(&tp, NULL);
-    return tp.tv_sec * 1000 + tp.tv_usec / 1000;
+// Monotonic so wall-clock adjustments (NTP, manual changes) can't freeze or skip a running transition.
+int64_t getMonotonicTimeMs() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
 }
 
 std::string keyToString(int key) {
